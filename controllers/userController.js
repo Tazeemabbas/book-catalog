@@ -12,10 +12,10 @@ const registerUser = async (req, res) =>{
       return res.status(400).json({ message: "User already exists"});
     }
 
-    //hash password before saving
+    //password hashing
   const hashedPassword = await bcrypt.hash(password, 10);
 
-  //create user in DB 
+  //create user in DataBase 
   const user = await User.create({
     name,
     email,
